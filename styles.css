@@ -1,0 +1,260 @@
+/* Messenger Unsend Reveal - Inline Chat & Overlay Styles */
+
+.mur-reveal-card {
+  margin: 6px 0 4px 0;
+  padding: 8px 10px;
+  max-width: 380px;
+  border-radius: 12px;
+  background: rgba(239, 246, 255, 0.96);
+  border: 1px dashed rgba(0, 132, 255, 0.55);
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.42;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  text-align: left;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.mur-reveal-card.mur-outgoing {
+  margin-left: auto;
+}
+
+.mur-reveal-card.mur-dark {
+  background: rgba(30, 41, 59, 0.95);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #f1f5f9;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+}
+
+.mur-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.mur-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #0369a1;
+  letter-spacing: 0.01em;
+}
+
+.mur-dark .mur-badge {
+  color: #7dd3fc;
+}
+
+.mur-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mur-icon-btn {
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  color: inherit;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.mur-dark .mur-icon-btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mur-icon-btn:hover {
+  background: rgba(0, 132, 255, 0.18);
+}
+
+.mur-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13.5px;
+}
+
+.mur-edit-history {
+  margin-top: 6px;
+}
+
+.mur-edit-toggle {
+  border: none;
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mur-dark .mur-edit-toggle {
+  background: rgba(167, 139, 250, 0.18);
+  color: #ddd6fe;
+}
+
+.mur-edit-list {
+  margin-top: 4px;
+  padding: 5px 8px;
+  border-left: 2px solid #8b5cf6;
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.mur-dark .mur-edit-list {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mur-edit-item + .mur-edit-item {
+  margin-top: 3px;
+}
+
+.mur-media-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mur-media-img-wrap img {
+  max-width: 240px;
+  max-height: 220px;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: zoom-in;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.mur-media-img-wrap.mur-sticker img {
+  max-width: 120px;
+  max-height: 120px;
+  border: none;
+  object-fit: contain;
+}
+
+.mur-audio-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mur-audio-wrap audio {
+  width: 240px;
+  height: 32px;
+}
+
+.mur-dl-chip {
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0084ff;
+  color: #ffffff;
+}
+
+.mur-dl-chip:hover {
+  background: #0073e6;
+}
+
+.mur-video {
+  max-width: 260px;
+  max-height: 200px;
+  border-radius: 8px;
+}
+
+.mur-link-chip {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0, 132, 255, 0.1);
+  color: #0284c7;
+  text-decoration: none;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.mur-dark .mur-link-chip {
+  color: #38bdf8;
+}
+
+/* Toast Notification */
+.mur-toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2147483646;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.mur-toast.mur-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox Modal */
+.mur-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(2, 6, 23, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+}
+
+.mur-lightbox img {
+  max-width: 90vw;
+  max-height: 80vh;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.mur-lightbox-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mur-lb-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #0084ff;
+  color: #fff;
+}
+
+.mur-lb-btn.mur-lb-close {
+  background: #334155;
+}

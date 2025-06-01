@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messenger Unsend Reveal</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">Messenger Unsend Reveal</h1>
+          <span id="statusText" class="brand-sub">Đang hoạt động (Lightspeed + E2EE)</span>
+        </div>
+      </div>
+      <label class="switch" title="Bật / Tắt theo dõi">
+        <input type="checkbox" id="toggleEnabled" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="deleted">
+        Đã thu hồi <span id="badgeDeleted" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="cached">
+        Bộ nhớ tạm
+      </button>
+      <button type="button" class="tab-btn" data-tab="settings">
+        Cài đặt
+      </button>
+    </nav>
+
+    <!-- TAB 1: DELETED MESSAGES -->
+    <section id="tab-deleted" class="tab-panel active">
+      <div class="toolbar">
+        <input
+          type="search"
+          id="searchDeleted"
+          class="search-input"
+          placeholder="Tìm theo người gửi, đoạn chat, nội dung..."
+        />
+        <div class="filter-chips" id="deletedFilters">
+          <button type="button" class="chip active" data-filter="all">Tất cả</button>
+          <button type="button" class="chip" data-filter="text">Văn bản</button>
+          <button type="button" class="chip" data-filter="image">Ảnh/Sticker</button>
+          <button type="button" class="chip" data-filter="audio">Ghi âm</button>
+        </div>
+      </div>
+      <div id="deletedList" class="msg-list"></div>
+      <div id="deletedEmpty" class="empty-state" style="display: none;">
+        Chưa ghi nhận tin nhắn thu hồi nào.<br />
+        <span>Extension chỉ lưu lại những tin nhắn xuất hiện sau khi bạn cài đặt và mở tab Facebook / Messenger.</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: CACHED MESSAGES -->
+    <section id="tab-cached" class="tab-panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-val" id="statCached">0</span>
+          <span class="stat-lbl">Đã lưu tạm</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="statDeleted">0</span>
+          <span class="stat-lbl">Đã thu hồi</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-val" id="statSize">0 KB</span>
+          <span class="stat-lbl">Dung lượng</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input
+          type="search"
+          id="searchCached"
+          class="search-input"
+          placeholder="Tìm trong bộ nhớ tạm..."
+        />
+      </div>
+      <div id="cachedList" class="msg-list"></div>
+      <div id="cachedEmpty" class="empty-state" style="display: none;">
+        Chưa có tin nhắn nào được lưu tạm.
+      </div>
+    </section>
+
+    <!-- TAB 3: SETTINGS & DATA -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-group">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Hiện trực tiếp trong đoạn chat</div>
+            <div class="setting-desc">Chèn thẻ nội dung gốc ngay dưới bong bóng tin nhắn bị thu hồi.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optInlineReveal" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Lưu đệm ảnh, sticker &amp; ghi âm (E2EE)</div>
+            <div class="setting-desc">Chuyển Blob mã hóa thành dữ liệu cục bộ trước khi Messenger thu hồi.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optCacheMedia" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Thông báo nhanh khi có tin thu hồi</div>
+            <div class="setting-desc">Hiển thị thông báo nhỏ ở góc trái khi phát hiện tin nhắn bị gỡ.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="optToast" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Giới hạn lưu trữ tự động</div>
+            <div class="setting-desc">Tự động dọn tin cũ nhất khi vượt quá ngưỡng này.</div>
+          </div>
+          <select id="optMaxMessages" class="select-input">
+            <option value="1000">1,000 tin</option>
+            <option value="5000" selected>5,000 tin</option>
+            <option value="10000">10,000 tin</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="data-actions">
+        <button type="button" id="btnExport" class="action-btn primary">⬇ Xuất dữ liệu (.json)</button>
+        <button type="button" id="btnImport" class="action-btn">⬆ Nhập dữ liệu (.json)</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+        <button type="button" id="btnClearAll" class="action-btn danger">🗑 Xóa toàn bộ lịch sử</button>
+      </div>
+      <div id="settingsStatus" class="settings-status"></div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
