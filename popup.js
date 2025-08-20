@@ -53,6 +53,16 @@
     });
   }
 
+  function isSafeHttpUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    try {
+      const u = new URL(url);
+      return u.protocol === "http:" || u.protocol === "https:";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function formatBytes(bytes) {
     if (!bytes || bytes < 1024) return `${bytes || 0} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -97,6 +107,14 @@
       card.appendChild(txt);
     }
 
+    if (Array.isArray(rec.editHistory) && rec.editHistory.length > 0) {
+      const edBox = document.createElement("div");
+      edBox.className = "msg-thread";
+      edBox.style.marginTop = "4px";
+      edBox.textContent = `Đã sửa ${rec.editHistory.length} lần (bản đầu: "${rec.editHistory[0].text}")`;
+      card.appendChild(edBox);
+    }
+
     if (Array.isArray(rec.media) && rec.media.length > 0) {
       const mediaWrap = document.createElement("div");
       mediaWrap.className = "msg-media";
@@ -124,13 +142,30 @@
           aud.controls = true;
           aud.src = src;
           mediaWrap.appendChild(aud);
+        } else if (m.type === "video") {
+          const vid = document.createElement("video");
+          vid.controls = true;
+          vid.style.maxWidth = "220px";
+          vid.style.maxHeight = "160px";
+          vid.style.borderRadius = "6px";
+          vid.src = src;
+          mediaWrap.appendChild(vid);
         } else if (m.type === "link") {
+          if (!isSafeHttpUrl(m.url)) continue;
           const a = document.createElement("a");
           a.href = m.url;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           a.style.color = "#38bdf8";
           a.textContent = `🔗 ${m.label || m.url}`;
+          mediaWrap.appendChild(a);
+        } else if (isSafeHttpUrl(src)) {
+          const a = document.createElement("a");
+          a.href = src;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.style.color = "#38bdf8";
+          a.textContent = `📎 ${m.label || "Tệp đính kèm"}`;
           mediaWrap.appendChild(a);
         }
       }
