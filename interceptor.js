@@ -400,7 +400,7 @@
             : Date.now();
         const contact = senderId ? contactsById.get(senderId) : null;
 
-        if (text) {
+        if (text && !isTombstoneText(text)) {
           reinsertedWithContent.add(msgId);
         }
 

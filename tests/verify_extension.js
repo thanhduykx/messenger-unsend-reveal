@@ -748,6 +748,25 @@ async function runTests() {
   await wait(80);
   const lsEdit = await DB.lookupMessage({ id: "mid.$ls_edit_1" });
   assert.ok(lsEdit && !lsEdit.deleted, "Edit with insertMessage before deleteThenInsertMessage must not mark deleted");
+
+  // Unsend where deleteThenInsertMessage is paired with insertMessage containing tombstone text MUST mark deleted
+  testApi.processLightspeedPayload({
+    step: [
+      1,
+      [5, "insertMessage", "Original before tombstone unsend", null, null, [19, "777888"], [19, 1700000003000], null, null, null, [19, "100012345"], "mid.$ls_tombstone_1"]
+    ]
+  });
+  await wait(80);
+  testApi.processLightspeedPayload({
+    step: [
+      1,
+      [5, "deleteThenInsertMessage", "mid.$ls_tombstone_1"],
+      [5, "insertMessage", "You unsent a message", null, null, [19, "777888"], [19, 1700000004000], null, null, null, [19, "100012345"], "mid.$ls_tombstone_1"]
+    ]
+  });
+  await wait(80);
+  const lsTombstone = await DB.lookupMessage({ id: "mid.$ls_tombstone_1" });
+  assert.strictEqual(lsTombstone.deleted, true, "Tombstone insertMessage paired with deleteThenInsertMessage must mark deleted");
   console.log("[PASS] Test 5: Lightspeed WebSocket Protocol, Contact & Link Unwrapping");
 
   // TEST 6: JSON Export / Clear / Import Round-Trip
