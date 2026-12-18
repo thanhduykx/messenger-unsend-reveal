@@ -400,11 +400,11 @@
             : Date.now();
         const contact = senderId ? contactsById.get(senderId) : null;
 
-        if (deletedIds.has(msgId) && Boolean(text)) {
+        if (text) {
           reinsertedWithContent.add(msgId);
         }
 
-        if (text) {
+        if (text || senderId || threadKey) {
           mergeIntoBatch(msgId, {
             threadId: threadKey || getThreadIdFromUrl(),
             senderId,
@@ -1073,7 +1073,7 @@
     let senderName = "";
     let isOutgoing = null;
     if (rowEl.querySelector) {
-      const heading = rowEl.querySelector('h4, h5, [data-scope="messages_table"] span[dir="auto"]');
+      const heading = rowEl.querySelector("h4, h5, [role=\"heading\"]");
       const headingTxt = heading && heading.textContent ? heading.textContent.trim() : "";
       if (headingTxt && headingTxt.length < 60 && !isTombstoneText(headingTxt)) {
         if (/^(bạn đã gửi|you sent)$/i.test(headingTxt)) {

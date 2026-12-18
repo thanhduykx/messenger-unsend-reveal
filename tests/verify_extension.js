@@ -723,6 +723,31 @@ async function runTests() {
 
   const lsDeleted = await DB.lookupMessage({ id: "mid.$ls_001" });
   assert.strictEqual(lsDeleted.deleted, true, "Lightspeed deleteThenInsertMessage should mark record deleted");
+
+  // Media-only insertMessage + insertBlobAttachment should preserve senderName
+  testApi.processLightspeedPayload({
+    step: [
+      1,
+      [5, "insertMessage", "", null, null, [19, "777888"], [19, 1700000001000], null, null, null, [19, "100012345"], "mid.$ls_media_1"],
+      [5, "insertBlobAttachment", "image-123", null, "https://fbcdn.net/photo_secret.jpg", null, null, null, "mid.$ls_media_1"]
+    ]
+  });
+  await wait(80);
+  const lsMedia = await DB.lookupMessage({ id: "mid.$ls_media_1" });
+  assert.ok(lsMedia && lsMedia.media.length === 1, "Media-only Lightspeed message should be saved");
+  assert.strictEqual(lsMedia.senderName, "Trần Minh", "Media-only Lightspeed message must preserve senderName");
+
+  // Edit where insertMessage precedes deleteThenInsertMessage must NOT mark deleted
+  testApi.processLightspeedPayload({
+    step: [
+      1,
+      [5, "insertMessage", "Edited text", null, null, [19, "777888"], [19, 1700000002000], null, null, null, [19, "100012345"], "mid.$ls_edit_1"],
+      [5, "deleteThenInsertMessage", "mid.$ls_edit_1"]
+    ]
+  });
+  await wait(80);
+  const lsEdit = await DB.lookupMessage({ id: "mid.$ls_edit_1" });
+  assert.ok(lsEdit && !lsEdit.deleted, "Edit with insertMessage before deleteThenInsertMessage must not mark deleted");
   console.log("[PASS] Test 5: Lightspeed WebSocket Protocol, Contact & Link Unwrapping");
 
   // TEST 6: JSON Export / Clear / Import Round-Trip

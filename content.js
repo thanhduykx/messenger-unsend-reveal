@@ -46,6 +46,16 @@
     });
   }
 
+  function isSafeHttpUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    try {
+      const u = new URL(url);
+      return u.protocol === "http:" || u.protocol === "https:";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function isDarkTheme() {
     try {
       const root = document.documentElement;
@@ -301,6 +311,7 @@
           vid.src = src;
           mediaGrid.appendChild(vid);
         } else if (m.type === "link") {
+          if (!isSafeHttpUrl(m.url)) continue;
           const a = document.createElement("a");
           a.className = "mur-link-chip";
           a.href = m.url;
@@ -308,7 +319,7 @@
           a.rel = "noopener noreferrer";
           a.textContent = `🔗 ${m.label || m.url}`;
           mediaGrid.appendChild(a);
-        } else {
+        } else if (isSafeHttpUrl(src)) {
           const a = document.createElement("a");
           a.className = "mur-link-chip";
           a.href = src;
