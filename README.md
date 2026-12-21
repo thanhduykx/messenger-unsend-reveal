@@ -35,3 +35,11 @@ node tests/verify_extension.js
 ## Lưu ý
 
 - Extension chỉ có thể khôi phục những tin nhắn **xuất hiện sau khi bạn đã cài đặt** và mở tab Facebook/Messenger lúc tin nhắn đó được gửi đến.
+
+
+<!-- thanhduykx-authorship -->
+## Authorship & Copyright
+
+**Thanh Duy-Steve Author** · [@thanhduykx](https://github.com/thanhduykx)
+
+Attribution and copyright information for original contributions is available in [AUTHORSHIP.md](AUTHORSHIP.md).
